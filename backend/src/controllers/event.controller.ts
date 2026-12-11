@@ -1,10 +1,15 @@
 import type { NextFunction, Request, Response } from "express";
 import {
   cancelEvent,
+  createEvent,
   findEventById,
   listEvents,
 } from "../services/event.service.js";
-import { cancelEventSchema, eventIdSchema } from "../schemas/event.schema.js";
+import {
+  cancelEventSchema,
+  createEventSchema,
+  eventIdSchema,
+} from "../schemas/event.schema.js";
 
 export async function getEvents(
   _req: Request,
@@ -59,4 +64,23 @@ export async function patchEvent(
   }
 }
 
-// TODO (capacitação): implementar o controller de cadastro (POST /events).
+export async function postEvent(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
+  try {
+    const body = createEventSchema.safeParse(req.body);
+    if (!body.success) {
+      return res.status(400).json({
+        message: "Dados do evento inválidos.",
+        errors: body.error.flatten().fieldErrors,
+      });
+    }
+
+    const event = await createEvent(body.data);
+    return res.status(201).json(event);
+  } catch (error) {
+    return next(error);
+  }
+}

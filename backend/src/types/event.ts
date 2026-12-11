@@ -1,4 +1,5 @@
 export type EventStatus = "scheduled" | "cancelled";
+
 export interface Event {
   id: string;
   title: string;
@@ -10,3 +11,8 @@ export interface Event {
   created_at?: string;
   updated_at?: string;
 }
+
+export type CreateEventInput = Pick<
+  Event,
+  "title" | "description" | "location" | "starts_at" | "category"
+>;

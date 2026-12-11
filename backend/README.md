@@ -2,7 +2,7 @@
 
 API REST do Mural de Eventos, construída com **Node.js, TypeScript, Express e Supabase (PostgreSQL)**.
 
-Este projeto já contém a estrutura da API, a conexão com o Supabase, validações, tratamento de erros e operações de consulta/cancelamento. Durante a capacitação, o cadastro de eventos (`POST /events`) será implementado em conjunto pelos participantes.
+Este projeto contém a estrutura da API, a conexão com o Supabase, validações, tratamento de erros e operações de consulta, cancelamento e cadastro de eventos.
 
 ## 1. O que você precisa instalar
 
@@ -205,7 +205,7 @@ Mantenha o terminal do back-end aberto enquanto utiliza o front-end: a interface
 | GET | `/events` | Lista os eventos ordenados pela data de início. |
 | GET | `/events/:id` | Busca um evento pelo UUID. |
 | PATCH | `/events/:id` | Atualiza o status do evento para cancelado. |
-| POST | `/events` | Será implementado durante a capacitação. |
+| POST | `/events` | Cadastra um novo evento. |
 
 ### Listar eventos
 
@@ -240,9 +240,26 @@ Corpo da requisição:
 
 O cancelamento é lógico: o registro continua no banco, mas seu status passa a ser `cancelled`.
 
-### Cadastrar um evento — atividade da capacitação
+### Cadastrar um evento
 
-O endpoint `POST /events` está intencionalmente pendente. Durante a prática, vamos validar os dados recebidos, implementar a inserção no banco e conectar o formulário React a essa rota. Os pontos de implementação estão sinalizados com comentários `TODO` no código.
+```http
+POST http://localhost:3333/events
+Content-Type: application/json
+```
+
+Corpo da requisição:
+
+```json
+{
+  "title": "Workshop de React",
+  "description": "Introdução aos componentes e hooks.",
+  "location": "Sala de reuniões",
+  "starts_at": "2027-01-20T18:00:00.000Z",
+  "category": "Workshop"
+}
+```
+
+O campo `starts_at` deve ser enviado em formato ISO 8601 com informação de fuso horário. O back-end valida os campos com Zod e retorna `201 Created` com o evento salvo, incluindo o identificador e os campos gerados pelo banco. Em caso de dados inválidos, retorna `400 Bad Request` com os erros por campo.
 
 ## 8. Entendendo o fluxo de uma requisição
 
@@ -332,7 +349,7 @@ Outro processo pode estar utilizando a porta. Encerre esse processo ou altere `P
 
 ### A rota de cadastro não funciona
 
-Isso é esperado: `POST /events` será implementada durante a capacitação. As rotas de listagem, consulta e cancelamento já estão preparadas.
+Confira se o back-end está em execução, se as variáveis do Supabase estão corretas e se a tabela `public.events` foi criada com o script SQL. Se a API retornar `400`, revise os campos informados; a resposta apresenta os erros de validação.
 
 ---
 
@@ -344,16 +361,15 @@ Isso é esperado: `POST /events` será implementada durante a capacitação. As 
 - Configuração do cliente Supabase.
 - Consulta e listagem de eventos.
 - Consulta de evento por identificador.
-- Cancelamento de evento.
+- Cancelamento e cadastro de eventos.
+- Validação dos dados de cadastro com Zod.
 - Tratamento centralizado de erros.
 - Rota de verificação `/health`.
 
-**Será realizado durante a prática:**
-- Criação do projeto no Supabase.
-- Execução do script SQL `supabase/schema.sql`.
-- Configuração das credenciais no arquivo `.env`.
-- Conexão efetiva do back-end com o banco.
-- Implementação do cadastro de eventos (`POST /events`).
-- Integração do front-end com o back-end e validação do fluxo completo.
+**Configuração necessária para executar em outro ambiente:**
+- Criar ou selecionar um projeto no Supabase.
+- Executar o script SQL `supabase/schema.sql`.
+- Configurar as credenciais no arquivo `.env`.
+- Iniciar o back-end e o front-end conforme os respectivos READMEs.
 
 Consulte também o [README do front-end](../frontend/README.md).

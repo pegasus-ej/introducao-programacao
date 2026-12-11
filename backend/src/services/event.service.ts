@@ -1,5 +1,5 @@
 import { supabase } from "../config/supabase.js";
-import type { Event } from "../types/event.js";
+import type { CreateEventInput, Event } from "../types/event.js";
 
 const TABLE = "events";
 
@@ -33,4 +33,19 @@ export async function cancelEvent(id: string): Promise<Event | null> {
   return data as Event | null;
 }
 
-// TODO (capacitação): implementar createEvent e a operação INSERT após a explicação do fluxo POST.
+export async function createEvent(input: CreateEventInput): Promise<Event> {
+  const { data, error } = await supabase
+    .from(TABLE)
+    .insert({
+      title: input.title,
+      description: input.description,
+      location: input.location,
+      starts_at: input.starts_at,
+      category: input.category,
+    })
+    .select("*")
+    .single();
+
+  if (error) throw error;
+  return data as Event;
+}
