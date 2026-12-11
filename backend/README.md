@@ -20,7 +20,7 @@ npm install
 ## 2. Configurar o Supabase
 
 1. Crie um projeto no painel do Supabase.
-2. Abra **SQL Editor** e execute o conteúdo de `database/schema.sql`.
+2. Abra **SQL Editor** e execute o conteúdo de `../supabase/schema.sql` (arquivo localizado na pasta `supabase/` da raiz do repositório).
 3. Em **Project Settings → API**, copie a Project URL e a chave secreta (service_role).
 4. Copie `.env.example` para `.env` e preencha os valores:
 
@@ -60,16 +60,18 @@ O cadastro `POST /events` foi deixado intencionalmente sem implementação para 
 ## Estrutura
 
 ```text
+supabase/
+└── schema.sql             # DDL para executar no SQL Editor do Supabase
+
 backend/
-├── database/schema.sql
 ├── src/
-│   ├── config/          # Variáveis de ambiente e cliente Supabase
-│   ├── controllers/     # Entrada HTTP e respostas
-│   ├── middlewares/     # Tratamento centralizado de erros
-│   ├── routes/          # Rotas da API
-│   ├── schemas/         # Validação dos dados
-│   ├── services/        # Consultas ao banco
-│   ├── types/           # Tipos compartilhados
+│   ├── config/            # Variáveis de ambiente e cliente Supabase
+│   ├── controllers/       # Entrada HTTP e respostas
+│   ├── middlewares/       # Tratamento centralizado de erros
+│   ├── routes/            # Rotas da API
+│   ├── schemas/            # Validação dos dados
+│   ├── services/           # Consultas ao banco
+│   ├── types/              # Tipos compartilhados
 │   ├── app.ts
 │   └── server.ts
 ├── .env.example
