@@ -1,5 +1,9 @@
 import { Router } from "express";
-import { getEventById, getEvents, patchEvent } from "../controllers/event.controller.js";
+import {
+  getEventById,
+  getEvents,
+  patchEvent,
+} from "../controllers/event.controller.js";
 
 export const eventRoutes = Router();
 eventRoutes.get("/", getEvents);

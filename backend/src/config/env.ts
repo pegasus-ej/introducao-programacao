@@ -10,7 +10,10 @@ const envSchema = z.object({
 
 const parsed = envSchema.safeParse(process.env);
 if (!parsed.success) {
-  console.error("Configuração inválida. Confira o arquivo .env:", parsed.error.flatten().fieldErrors);
+  console.error(
+    "Configuração inválida. Confira o arquivo .env:",
+    parsed.error.flatten().fieldErrors,
+  );
   process.exit(1);
 }
 export const env = parsed.data;
