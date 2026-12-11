@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import type { CreateEventInput } from "../types";
 import { Button, Card } from "./ui";
+
 const empty: CreateEventInput = {
   title: "",
   description: "",
@@ -8,6 +9,7 @@ const empty: CreateEventInput = {
   starts_at: "",
   category: "Workshop",
 };
+
 export function EventForm({
   onSubmit,
 }: {
@@ -15,18 +17,31 @@ export function EventForm({
 }) {
   const [form, setForm] = useState(empty);
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
   function change(key: keyof CreateEventInput, value: string) {
     setForm((old) => ({ ...old, [key]: value }));
   }
+
   async function submit(e: FormEvent) {
     e.preventDefault();
     if (!form.title.trim() || !form.location.trim() || !form.starts_at) {
       setError("Preencha título, local e data.");
       return;
     }
+
     setError("");
-    await onSubmit(form);
+    setSubmitting(true);
+    try {
+      await onSubmit(form);
+      setForm(empty);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Não foi possível cadastrar o evento.");
+    } finally {
+      setSubmitting(false);
+    }
   }
+
   return (
     <Card className="form-card">
       <div className="form-title">
@@ -43,6 +58,8 @@ export function EventForm({
             value={form.title}
             onChange={(e) => change("title", e.target.value)}
             placeholder="Ex.: Workshop de React"
+            maxLength={120}
+            required
           />
         </label>
         <label>
@@ -52,6 +69,7 @@ export function EventForm({
             value={form.description}
             onChange={(e) => change("description", e.target.value)}
             placeholder="Conte um pouco sobre o evento..."
+            maxLength={2000}
           />
         </label>
         <div className="form-row">
@@ -74,6 +92,7 @@ export function EventForm({
               type="datetime-local"
               value={form.starts_at}
               onChange={(e) => change("starts_at", e.target.value)}
+              required
             />
           </label>
         </div>
@@ -83,12 +102,16 @@ export function EventForm({
             value={form.location}
             onChange={(e) => change("location", e.target.value)}
             placeholder="Ex.: Sala de reuniões"
+            maxLength={160}
+            required
           />
         </label>
         {error && <p className="error">{error}</p>}
-        <Button type="submit">＋ Enviar evento</Button>
+        <Button type="submit" disabled={submitting}>
+          {submitting ? "Enviando..." : "＋ Enviar evento"}
+        </Button>
         <small className="hint">
-          O envio será conectado à API durante a capacitação.
+          {submitting ? "Salvando evento..." : "O evento será publicado no mural após o envio."}
         </small>
       </form>
     </Card>

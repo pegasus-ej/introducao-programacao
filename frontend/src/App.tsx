@@ -66,11 +66,10 @@ export default function App() {
     }
   }
 
-  async function create(_data: CreateEventInput) {
-    // TODO: implementar aqui a chamada eventsApi.create(_data) e atualizar a listagem.
-    setNotice(
-      "Cadastro ainda não conectado. Vamos implementar essa integração na capacitação.",
-    );
+  async function create(data: CreateEventInput) {
+    const created = await eventsApi.create(data);
+    setEvents((current) => [...current, created]);
+    setNotice("Evento cadastrado com sucesso.");
   }
 
   return (

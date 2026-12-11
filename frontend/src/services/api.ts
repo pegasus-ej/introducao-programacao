@@ -29,9 +29,14 @@ export const eventsApi = {
     request<Event>(`/events/${id}`, {
       method: "PATCH",
       body: JSON.stringify({ status: "cancelled" }),
-    }), // TODO: implementar a chamada POST /events durante a capacitação.
-    
-  create: async (_data: CreateEventInput): Promise<never> => {
-    throw new Error("Cadastro ainda não conectado à API.");
-  },
+    }),
+
+  create: (data: CreateEventInput) =>
+    request<Event>("/events", {
+      method: "POST",
+      body: JSON.stringify({
+        ...data,
+        starts_at: new Date(data.starts_at).toISOString(),
+      }),
+    }),
 };
