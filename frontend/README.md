@@ -6,6 +6,7 @@ Este guia explica como preparar o ambiente, entender a configuração do Vite e 
 
 ## 1. Antes de começar
 
+<<<<<<< Updated upstream
 Você precisa ter instalado:
 
 - **Node.js** (recomendamos a versão 20 LTS).
@@ -150,3 +151,11 @@ A aplicação já possui integração com a API para:
 - Cancelar um evento (`PATCH /events/:id`).
 
 O cadastro de eventos está preparado na interface, mas sua comunicação com a API (`POST /events`) permanece intencionalmente sem implementação. Essa integração será desenvolvida durante a capacitação.
+=======
+## Scripts
+
+- `npm run build`: valida os tipos e gera o build.
+- `npm run typecheck`: verifica os tipos.
+
+A listagem, consulta de detalhes e cancelamento usam a API. O cadastro via `POST /events` permanece intencionalmente sem implementação para ser feito durante a capacitação.
+>>>>>>> Stashed changes
